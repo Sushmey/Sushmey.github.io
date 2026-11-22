@@ -1,5 +1,6 @@
 [
   {
+    "slug": "journaling-made-even-easier",
     "title": "Journaling Made Even More Fun",
     "description": "A Siri-powered voice journal with local transcription",
     "link": "https://sushmey.substack.com/p/journaling-made-even-easier",
@@ -7,6 +8,7 @@
     "image": "https://substack-post-media.s3.amazonaws.com/public/images/dd090c56-9410-4b03-8f60-e1e60322d963_1376x768.png"
   },
   {
+    "slug": "i-built-a-research-agent-you-can",
     "title": "I Built a Research Agent You Can Run at Home",
     "description": "And it’s totally just as smart as Claude",
     "link": "https://sushmey.substack.com/p/i-built-a-research-agent-you-can",
@@ -14,6 +16,7 @@
     "image": "https://substack-post-media.s3.amazonaws.com/public/images/308a1454-c933-467c-b5be-0d678dbbd595_575x609.png"
   },
   {
+    "slug": "i-thought-id-never-have-to-code-again",
     "title": "Who Controls What You Can Build With AI?",
     "description": "Claude just killed REA",
     "link": "https://sushmey.substack.com/p/i-thought-id-never-have-to-code-again",
@@ -21,6 +24,7 @@
     "image": "https://substackcdn.com/image/fetch/$s_!EIpg!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F39f980a9-478f-43d4-a512-4e55ab73a61e_779x620.png"
   },
   {
+    "slug": "can-ai-find-your-next-research-idea",
     "title": "Can AI Find Your Next Research Idea?",
     "description": "I’m taking a class on quantum computing this semester, and one of the requirements is implementing or extending a research project.",
     "link": "https://sushmey.substack.com/p/can-ai-find-your-next-research-idea",
@@ -28,6 +32,7 @@
     "image": "https://substack-post-media.s3.amazonaws.com/public/images/430cb9a5-f13d-4773-a099-06e611bf3054_1376x768.png"
   },
   {
+    "slug": "personal-ai-agents",
     "title": "How to Make Personal AI Agents?",
     "description": "This is all everyone’s talking about these days.",
     "link": "https://sushmey.substack.com/p/personal-ai-agents",
@@ -35,6 +40,7 @@
     "image": "https://substackcdn.com/image/youtube/w_728,c_limit/KaTsWoHz5lg"
   },
   {
+    "slug": "journaling-made-fun",
     "title": "Journaling Made Fun!",
     "description": "I’ve always wanted to document my life and have been doing a very inconsistent job of writing a journal once every 6 months.",
     "link": "https://sushmey.substack.com/p/journaling-made-fun",
@@ -42,6 +48,7 @@
     "image": "https://substackcdn.com/image/fetch/$s_!vW8-!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2e9e612b-79d9-445d-b22f-7a5f53537bda_144x144.png"
   },
   {
+    "slug": "coming-soon",
     "title": "Coming soon",
     "description": "This is Sushmey's Substack.",
     "link": "https://sushmey.substack.com/p/coming-soon",

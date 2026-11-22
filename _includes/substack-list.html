@@ -18,12 +18,12 @@
   {% for post in site.data.substack limit: limit %}
   <li class="substack-post">
     {% if post.image != "" %}
-    <a class="substack-thumb" href="{{ post.link }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <a class="substack-thumb" href="{{ '/writing/' | append: post.slug | append: '/' | relative_url }}" tabindex="-1" aria-hidden="true">
       <img src="{{ post.image }}" alt="" loading="lazy">
     </a>
     {% endif %}
     <div class="substack-body">
-      <h3><a href="{{ post.link }}" target="_blank" rel="noopener">{{ post.title }}</a></h3>
+      <h3><a href="{{ '/writing/' | append: post.slug | append: '/' | relative_url }}">{{ post.title }}</a></h3>
       <p class="substack-date">{{ post.date | date: "%B %-d, %Y" }}</p>
       <p>{{ post.description }}</p>
     </div>

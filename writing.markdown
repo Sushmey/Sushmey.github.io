@@ -6,6 +6,6 @@ classes: wide
 author_profile: true
 ---
 
-Posts from my [Substack](https://sushmey.substack.com).
+Posts from my [Substack](https://sushmey.substack.com), mirrored here.
 
 {% include substack-list.html %}

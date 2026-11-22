@@ -13,6 +13,7 @@ import os
 import re
 import shutil
 import sys
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -101,6 +102,22 @@ def sanitize(html):
     return "".join(p.out).strip()
 
 
+def is_live(url):
+    """False only if Substack says the post is gone (404/410).
+
+    The RSS feed can lag behind unpublishing, so confirm each post still exists.
+    Network errors or other statuses are treated as live so a hiccup never hides posts.
+    """
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (site-build)"})
+    try:
+        urllib.request.urlopen(req, timeout=20).close()
+    except urllib.error.HTTPError as e:
+        return e.code not in (404, 410)
+    except Exception:
+        return True
+    return True
+
+
 def yaml_str(s):
     return json.dumps(s, ensure_ascii=False)  # JSON strings are valid YAML
 
@@ -114,7 +131,7 @@ def main():
     for item in root.iter("item"):
         link = (item.findtext("link") or "").strip()
         slug = link.rstrip("/").rsplit("/", 1)[-1]
-        if not slug:
+        if not slug or not is_live(link):
             continue
         enclosure = item.find("enclosure")
         pub = item.findtext("pubDate")

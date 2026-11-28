@@ -20,13 +20,7 @@
 google-analytics: G-D3VS7BG3S0
 title: Sushmey
 email: sushmeywork@gmail.com
-description: >- # this means to ignore newlines until "baseurl:"
-  Hi, I'm Sushmey! 
-  I'm pursuing my Master's in Computer Science at CU Boulder, following about 2 years of experience working as a software developer. I've worked with various technologies and frameworks such as Python, Java, SQL, Spark, Hive, Django, Express, etc.
-
-  This summer, I interned at eBay, building an observability platform that fuses and normalizes fragmented user-journey signals into diagnostic timelines for eBay Live's bidding and session systems. Before that, I worked at Wells Fargo, building data processing frameworks, and interned at Barclays. I have also contributed extensively to Zulip Terminal, an open-source terminal-based chat application.
-
-  Let's get in touch, contact me at sushmeywork@gmail.com or slide into my Linkedin DMs!
+description: "Sushmey Nirmal: CU Boulder CS student, ex-Wells Fargo engineer and eBay intern building AI agents and data platforms. Seeking backend, data or agentic roles."
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "" # the base hostname & protocol for your site, e.g. http://example.com
 # Build settings
@@ -61,11 +55,11 @@ author:
       icon: "fab fa-fw fa-github"
       url: "https://github.com/Sushmey"
       target: "_blank"
-    - label: "BlueSky"
+    - label: "Bluesky"
       icon: "fab fa-fw fa-bluesky"
       url: "https://bsky.app/profile/sushmey.bsky.social"
       target: "_blank"
-    - label: "Linkedin"
+    - label: "LinkedIn"
       icon: "fab fa-fw fa-linkedin"
       url: "https://linkedin.com/in/Sushmey"
       target: "_blank"
@@ -77,7 +71,7 @@ author:
 
 footer:
   links:
-    - label: "Linkedin"
+    - label: "LinkedIn"
       icon: "fab fa-fw fa-linkedin"
       url: "https://linkedin.com/in/Sushmey"
       target: "_blank"

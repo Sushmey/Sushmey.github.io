@@ -13,6 +13,12 @@ projects:
     tags: ["Ollama", "LLM", "Agentic", "Telegram", "Google APIs"]
     url: https://proxyagent.netlify.app
 
+  - title: "Labmate"
+    icon: fa-flask
+    description: "Research assistant that finds related papers, judges if a problem is still open, and flags retractions."
+    tags: ["Python", "Ollama", "OpenAlex", "arXiv", "Agentic"]
+    url: https://github.com/Sushmey/Research_Agent
+
   - title: "BudgetIQ"
     icon: fa-credit-card
     description: "Credit card transaction analysis tool built with Flask, Cloud Run, Vertex AI, and RabbitMQ."

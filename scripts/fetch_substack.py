@@ -13,6 +13,7 @@ import os
 import re
 import shutil
 import sys
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -33,6 +34,31 @@ DROP_TAGS = {"button", "svg", "form", "input", "script", "style"}
 # Elements dropped when their class attribute contains one of these.
 DROP_CLASSES = ("subscription-widget", "button-wrapper", "image-link-expand",
                 "icon-container")
+
+
+# Browser-like headers: Substack's CDN tends to reject bare script requests.
+HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
+    "Accept": "application/rss+xml, application/xml;q=0.9, text/html;q=0.8, */*;q=0.5",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
+
+def fetch(url, tries=4):
+    """GET with retries and backoff on 403/429/5xx. Returns the response body."""
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 429, 500, 502, 503, 504) or attempt == tries - 1:
+                raise
+        except urllib.error.URLError:
+            if attempt == tries - 1:
+                raise
+        time.sleep(3 * (attempt + 1))
 
 
 def clean(text):
@@ -108,7 +134,7 @@ def is_live(url):
     The RSS feed can lag behind unpublishing, so confirm each post still exists.
     Network errors or other statuses are treated as live so a hiccup never hides posts.
     """
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (site-build)"})
+    req = urllib.request.Request(url, headers=HEADERS)
     try:
         urllib.request.urlopen(req, timeout=20).close()
     except urllib.error.HTTPError as e:
@@ -123,9 +149,7 @@ def yaml_str(s):
 
 
 def main():
-    req = urllib.request.Request(FEED_URL, headers={"User-Agent": "Mozilla/5.0 (site-build)"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        root = ET.fromstring(resp.read())
+    root = ET.fromstring(fetch(FEED_URL))
 
     posts = []
     for item in root.iter("item"):
@@ -192,5 +216,8 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:  # keep the previous output on failure
-        print(f"Substack fetch failed, keeping existing data: {exc}", file=sys.stderr)
+        msg = f"Substack fetch failed, keeping existing data: {exc}"
+        print(msg, file=sys.stderr)
+        # Shows as a yellow warning on the GitHub Actions run summary.
+        print(f"::warning title=Substack fetch failed::{msg}")
         sys.exit(0)

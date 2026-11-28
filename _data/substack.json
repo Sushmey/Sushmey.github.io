@@ -1,5 +1,13 @@
 [
   {
+    "slug": "how-would-spider-man-run-a-local",
+    "title": "How Would Spider-Man Run a Local LLM?",
+    "description": "Building a voice pipeline for my personal AI agent",
+    "link": "https://sushmey.substack.com/p/how-would-spider-man-run-a-local",
+    "date": "2026-11-23",
+    "image": "https://substack-post-media.s3.amazonaws.com/public/images/6756e174-0f49-4686-9449-598bc4eed8d5_1376x768.png"
+  },
+  {
     "slug": "journaling-made-even-easier",
     "title": "Journaling Made Even More Fun",
     "description": "A Siri-powered voice journal with local transcription",

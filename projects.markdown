@@ -11,7 +11,7 @@ projects:
     icon: fa-robot
     description: "Locally hosted on Ollama, multi-tenant, with Telegram and email, 15+ tools, and human-in-the-loop purchasing."
     tags: ["Ollama", "LLM", "Agentic", "Telegram", "Google APIs"]
-    url: https://proxyagent.netlify.app
+    url: https://www.youtube.com/watch?v=KaTsWoHz5lg
 
   - title: "Labmate"
     icon: fa-flask
